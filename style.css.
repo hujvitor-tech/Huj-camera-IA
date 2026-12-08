@@ -327,4 +327,7 @@ footer {
     font-size: 13px;
   }
 
-  .off
+  .offine-status {
+    font-size: 8px;
+  }
+}
