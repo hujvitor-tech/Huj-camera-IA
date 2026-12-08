@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b10">
+  <meta name="description" content="HUJ CAMERA AI - Assistente inteligente de fotografia e vídeo.">
+  <title>HUJ CAMERA AI</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-icon">H</span>
+      <div>
+        <h1>HUJ CAMERA AI</h1>
+        <small>INTELLIGENT CAMERA SYSTEM</small>
+      </div>
+    </div>
+    <span class="offline-status" id="connectionStatus">
+      ● OFFLINE READY
+    </span>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <p class="eyebrow">SEU ASSISTENTE CRIATIVO</p>
+      <h2>Capture o extraordinário.</h2>
+      <p>Fotografia e vídeo com inteligência.</p>
+    </section>
+
+    <section class="camera-card">
+      <div class="camera-top">
+        <span id="cameraState">CÂMERA DESLIGADA</span>
+        <span>HUJ SYSTEM</span>
+      </div>
+
+      <div class="preview" id="preview">
+        <video id="camera" autoplay muted playsinline></video>
+        <div class="preview-placeholder" id="placeholder">
+          <span>◎</span>
+          <p>Sua câmera aparecerá aqui</p>
+          <small>Permita o acesso à câmera para começar</small>
+        </div>
+        <div class="record-indicator" id="recordIndicator">● REC</div>
+      </div>
+
+      <div class="camera-actions">
+        <button class="secondary" id="switchCamera">⇄</button>
+        <button class="capture" id="capturePhoto" aria-label="Capturar foto">●</button>
+        <button class="secondary" id="recordVideo">▶</button>
+      </div>
+
+      <p class="camera-hint" id="cameraMessage">
+        Inicie a câmera para começar.
+      </p>
+    </section>
+
+    <section class="mode-section">
+      <div class="section-heading">
+        <h3>Modos de operação</h3>
+        <span>01 — 03</span>
+      </div>
+      <div class="mode-grid">
+        <button class="mode active" data-mode="photo">
+          <span>◎</span>
+          <strong>FOTO</strong>
+          <small>Fotografia</small>
+        </button>
+        <button class="mode" data-mode="video">
+          <span>◉</span>
+          <strong>VÍDEO</strong>
+          <small>Cinematografia</small>
+        </button>
+        <button class="mode" data-mode="assistant">
+          <span>✧</span>
+          <strong>IA</strong>
+          <small>Assistente</small>
+        </button>
+      </div>
+    </section>
+
+    <section class="assistant-card">
+      <div class="assistant-heading">
+        <div>
+          <p class="eyebrow">HUJ INTELLIGENCE</p>
+          <h3>Assistente inteligente</h3>
+        </div>
+        <span class="ai-symbol">✧</span>
+      </div>
+      <p id="assistantMessage">
+        Seu assistente está preparado para orientar suas capturas.
+      </p>
+      <button class="primary" id="startCamera">INICIAR CÂMERA ↗</button>
+    </section>
+
+    <section class="gallery-section">
+      <div class="section-heading">
+        <h3>Últimas capturas</h3>
+        <span id="captureCount">0 arquivos</span>
+      </div>
+      <div id="gallery" class="gallery">
+        <p class="empty-gallery">Suas fotos aparecerão aqui.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>HUJ CAMERA AI</span>
+    <span>DESIGNED FOR CREATORS</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(console.error);
+      });
+    }
+  </script>
+</body>
+</html>
